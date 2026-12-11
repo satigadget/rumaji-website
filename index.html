@@ -122,6 +122,16 @@
   .case-points li::before{content:"→";color:var(--accent)}
   .link-arrow{font-weight:600;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--accent);padding-bottom:3px;width:max-content}
 
+  .mini-cases{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:64px}
+  .mini{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--navy);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+  .mini:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .mini-visual{height:170px;position:relative;display:flex;align-items:end;padding:22px;overflow:hidden}
+  .mini-visual.bff{background:linear-gradient(135deg,#5C2A4E,#2B1838 60%,#1C2F4D)}
+  .mini-visual.mining{background:linear-gradient(135deg,#5A4A1E,#2E2614 55%,#1C2F4D)}
+  .mini-visual .big-word{position:absolute;right:-6px;top:-18px;font-family:"Bricolage Grotesque";font-weight:800;font-size:120px;line-height:1;color:rgba(255,255,255,.07)}
+  .mini-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+  .mini-body h3{font-size:24px;font-weight:800;margin:10px 0 10px}
+  .mini-body p{color:var(--muted);font-size:15px;margin-bottom:20px;flex:1}
   .series-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:20px;flex-wrap:wrap}
   .series-head h3{font-size:28px;font-weight:800}
   .series-head p{color:var(--muted);font-size:15px;max-width:460px}
@@ -162,6 +172,7 @@
   .contact-item .arr{color:var(--accent);font-size:20px}
 
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+  .socials a:hover{color:var(--accent)}
   .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 
   /* reveal */
@@ -172,7 +183,7 @@
   /* responsive */
   @media (max-width:960px){
     .svc-grid,.reels{grid-template-columns:repeat(2,1fr)}
-    .about-grid,.case,.cta-box{grid-template-columns:1fr}
+    .about-grid,.case,.cta-box,.mini-cases{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .step + .step{padding-left:0;border-left:0;border-top:1px solid var(--line)}
     .culture-grid{grid-template-columns:1fr}
@@ -230,8 +241,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Turning briefs into stories</span><span>Short-form video</span><span>Social media content</span><span>Brand collaboration</span><span>Creative concept</span><span>Based in Jakarta</span>
-    <span>Turning briefs into stories</span><span>Short-form video</span><span>Social media content</span><span>Brand collaboration</span><span>Creative concept</span><span>Based in Jakarta</span>
+    <span>Turning briefs into stories</span><span>Short-form video</span><span>Event &amp; booth</span><span>Brand collaboration</span><span>Creative concept</span><span>Based in Jakarta</span>
+    <span>Turning briefs into stories</span><span>Short-form video</span><span>Event &amp; booth</span><span>Brand collaboration</span><span>Creative concept</span><span>Based in Jakarta</span>
   </div>
 </div>
 
@@ -271,14 +282,14 @@
       <article class="svc reveal">
         <span class="svc-num">02</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
-        <h3>Video Production</h3>
-        <p>Produksi Reels, TikTok, dan video pendek — dari naskah, syuting, sampai editing.</p>
+        <h3>Video &amp; Social Content</h3>
+        <p>Reels dan TikTok yang relatable — dari naskah, syuting, editing, sampai konten rutin untuk engagement.</p>
       </article>
       <article class="svc reveal">
         <span class="svc-num">03</span>
-        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></div>
-        <h3>Social Media Content</h3>
-        <p>Konten rutin yang relatable dan konsisten, dirancang untuk engagement, bukan sekadar posting.</p>
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Event &amp; Booth Production</h3>
+        <p>Desain dan produksi custom booth, plus aktivasi brand di pameran dan festival — lengkap dengan kontennya.</p>
       </article>
       <article class="svc reveal">
         <span class="svc-num">04</span>
@@ -346,30 +357,51 @@
       </div>
     </article>
 
+    <div class="mini-cases">
+      <a class="mini reveal" href="https://www.tiktok.com/@rumajiproject/video/7540269741353585976" target="_blank" rel="noopener">
+        <div class="mini-visual bff"><span class="big-word">BFF</span><span class="chip">Beauty Fashion Festival 2025</span></div>
+        <div class="mini-body">
+          <span class="tag">Event &amp; Booth Production</span>
+          <h3>Custom booth untuk brand beauty.</h3>
+          <p>Merancang dan memproduksi booth klien di Beauty Fashion Festival 2025 — dari konsep visual sampai berdiri di lokasi, sekaligus konten liputannya.</p>
+          <span class="link-arrow">Tonton di TikTok ↗</span>
+        </div>
+      </a>
+      <a class="mini reveal" href="https://www.tiktok.com/@rumajiproject/video/7559088634041896248" target="_blank" rel="noopener">
+        <div class="mini-visual mining"><span class="big-word">EXPO</span><span class="chip">Mining Expo 2025</span></div>
+        <div class="mini-body">
+          <span class="tag">Booth Activity &amp; Content</span>
+          <h3>Pameran industri, dibikin seru.</h3>
+          <p>Aktivasi booth dan konten on-site di Mining Expo 2025 — termasuk Q&amp;A spontan yang jadi salah satu video paling banyak ditonton di akun kami.</p>
+          <span class="link-arrow">Tonton di TikTok ↗</span>
+        </div>
+      </a>
+    </div>
+
     <div class="series-head reveal">
       <h3>Seri “Office Life” Rumaji</h3>
       <p>Sketsa komedi dunia kerja agensi yang kami produksi sendiri — bukti kami paham apa yang bikin audiens Gen Z berhenti scroll.</p>
     </div>
     <div class="reels">
-      <a class="reel reveal" href="https://www.instagram.com/rumaji.project/reel/DeHSNe9RT45/" target="_blank" rel="noopener">
-        <div class="reel-top"><span>Reels</span><span>#agencylife</span></div>
+      <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7689431761369058561" target="_blank" rel="noopener">
+        <div class="reel-top"><span>TikTok</span><span>2,4 rb views</span></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Ekspektasi vs Budget</h4><small>Yang sering dialami tiap agensi.</small></div>
+        <div><h4>Tutorial mangkir dipanggil bos</h4><small>Video kami yang paling banyak ditonton.</small></div>
+      </a>
+      <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7544375951602289976" target="_blank" rel="noopener">
+        <div class="reel-top"><span>TikTok</span><span>1,4 rb views</span></div>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div><h4>Makan siang tanggal tua</h4><small>Relate banget buat semua karyawan.</small></div>
+      </a>
+      <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7662642869198490887" target="_blank" rel="noopener">
+        <div class="reel-top"><span>TikTok</span><span>850+ views</span></div>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div><h4>Starterpack milenial nggak diajak</h4><small>Gen Z vs milenial di kantor.</small></div>
       </a>
       <a class="reel reveal" href="https://www.instagram.com/rumaji.project/reel/De_C9eOR6_J/" target="_blank" rel="noopener">
         <div class="reel-top"><span>Reels</span><span>#clienthandling</span></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
         <div><h4>Lagi sakit, tapi harus handle client</h4><small>Profesional sampai titik darah penghabisan.</small></div>
-      </a>
-      <a class="reel reveal" href="https://www.instagram.com/rumaji.project/reel/Det7p5WxRNt/" target="_blank" rel="noopener">
-        <div class="reel-top"><span>Reels</span><span>#officelife</span></div>
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Tipe-tipe karyawan telat</h4><small>Kamu tipe yang mana?</small></div>
-      </a>
-      <a class="reel reveal" href="https://www.instagram.com/rumaji.project/reel/Df7BZ8fRBkC/" target="_blank" rel="noopener">
-        <div class="reel-top"><span>Reels</span><span>#genzlife</span></div>
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Salah Paham Part. 1</h4><small>Seri komedi kantor terbaru.</small></div>
       </a>
     </div>
   </div>
@@ -405,6 +437,7 @@
         <!-- GANTI: email asli -->
         <a class="contact-item" href="mailto:hello@rumaji.id"><div><small>Email</small><b>hello@rumaji.id</b></div><span class="arr">↗</span></a>
         <a class="contact-item" href="https://www.instagram.com/rumaji.project/" target="_blank" rel="noopener"><div><small>Instagram</small><b>@rumaji.project</b></div><span class="arr">↗</span></a>
+        <a class="contact-item" href="https://www.tiktok.com/@rumajiproject" target="_blank" rel="noopener"><div><small>TikTok</small><b>@rumajiproject</b></div><span class="arr">↗</span></a>
         <a class="contact-item" href="https://maps.app.goo.gl/reh6WMRDSqi8Ao9x8" target="_blank" rel="noopener"><div><small>Lokasi</small><b>South Quarter, Jakarta</b></div><span class="arr">↗</span></a>
       </div>
     </div>
@@ -414,7 +447,7 @@
 <footer>
   <div class="wrap foot-in">
     <a href="#top" class="logo"><span class="logo-mark">R</span>RUMAJI</a>
-    <span>Ideas. Execution. Impact.</span>
+    <span class="socials"><a href="https://www.instagram.com/rumaji.project/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@rumajiproject" target="_blank" rel="noopener">TikTok</a></span>
     <span>© <span id="yr"></span> Rumaji — Ruang Imaji</span>
   </div>
 </footer>
