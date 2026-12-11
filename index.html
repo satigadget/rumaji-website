@@ -20,15 +20,28 @@
     --accent-ink:#0B1626;
     --radius:20px;
     --wrap:1160px;
+    --accent-text:#D4FF3F;
+    --nav-bg:rgba(11,22,38,.85);
+    --on-img:#F5F7FA;
+  }
+  [data-theme="light"]{
+    --navy:#F7F8F3;
+    --navy-2:#ECEFE5;
+    --navy-3:#DFE4D6;
+    --line:rgba(11,22,38,.12);
+    --white:#0B1626;
+    --muted:#556275;
+    --accent-text:#4E7D00;
+    --nav-bg:rgba(247,248,243,.88);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--navy);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{transition:background .3s,color .3s;font-family:Inter,system-ui,sans-serif;background:var(--navy);color:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
   h1,h2,h3,.display{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-  .eyebrow::before{content:"";width:18px;height:2px;background:var(--accent)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--accent-text)}
   section{padding:110px 0}
   .sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
   .sec-head h2{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:640px;margin-top:14px}
@@ -43,7 +56,7 @@
 
   /* nav */
   nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  nav.scrolled{background:rgba(11,22,38,.85);backdrop-filter:blur(12px);border-color:var(--line)}
+  nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(12px);border-color:var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
   .logo{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;letter-spacing:.14em}
   .logo-mark{width:38px;height:38px;border:2.5px solid var(--white);border-radius:6px;display:grid;place-items:center;font-size:22px;letter-spacing:0;font-weight:800}
@@ -58,9 +71,9 @@
   .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);opacity:.35;pointer-events:none}
   .hero .wrap{position:relative;z-index:1}
   .hero h1{font-size:clamp(48px,8.6vw,118px);font-weight:800;margin:22px 0 28px;max-width:1000px}
-  .hero h1 .hl{color:var(--accent);font-style:italic}
+  .hero h1 .hl{color:var(--accent-text);font-style:italic}
   .hero h1 .strike{position:relative;color:var(--muted)}
-  .hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.09em;background:var(--accent);transform:rotate(-3deg)}
+  .hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.09em;background:var(--accent-text);transform:rotate(-3deg)}
   .hero-sub{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:560px;margin-bottom:40px}
   .hero-sub strong{color:var(--white);font-weight:600}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
@@ -77,20 +90,20 @@
   /* about */
   .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:start}
   .about h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:14px 0 0}
-  .about h2 em{color:var(--accent)}
+  .about h2 em{color:var(--accent-text)}
   .about-text p{color:var(--muted);font-size:17px;margin-bottom:18px}
   .about-text p strong{color:var(--white)}
   .name-card{margin-top:28px;padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--navy-2);display:flex;gap:22px;align-items:center}
   .name-card .big{font-family:"Bricolage Grotesque";font-weight:800;font-size:40px;line-height:1}
-  .name-card .big span{color:var(--accent)}
+  .name-card .big span{color:var(--accent-text)}
   .name-card small{color:var(--muted);font-size:14px;display:block;margin-top:4px}
 
   /* services */
   .services{background:var(--navy-2)}
   .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .svc{background:var(--navy);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px 34px;transition:transform .25s,border-color .25s;display:flex;flex-direction:column}
-  .svc:hover{transform:translateY(-6px);border-color:var(--accent)}
-  .svc-num{font-family:"Bricolage Grotesque";font-weight:700;color:var(--accent);font-size:15px}
+  .svc:hover{transform:translateY(-6px);border-color:var(--accent-text)}
+  .svc-num{font-family:"Bricolage Grotesque";font-weight:700;color:var(--accent-text);font-size:15px}
   .svc-icon{width:52px;height:52px;border-radius:14px;background:var(--navy-3);display:grid;place-items:center;margin:26px 0 22px}
   .svc-icon svg{width:26px;height:26px;stroke:var(--white);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .svc h3{font-size:23px;font-weight:700;margin-bottom:10px}
@@ -101,7 +114,7 @@
   .step{padding:40px 36px 10px 0;position:relative}
   .step + .step{padding-left:36px;border-left:1px solid var(--line)}
   .step-word{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(40px,5.4vw,72px);line-height:1}
-  .step:nth-child(2) .step-word{color:var(--accent)}
+  .step:nth-child(2) .step-word{color:var(--accent-text)}
   .step-label{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;display:block}
   .step p{color:var(--muted);margin-top:18px;max-width:300px}
 
@@ -112,15 +125,15 @@
   .case-visual::before{display:none;content:"♪";position:absolute;font-size:340px;right:-30px;top:-90px;color:rgba(255,255,255,.06);font-family:serif}
   .collab{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
   .chip{position:relative;z-index:1;padding:9px 16px;background-color:rgba(11,22,38,.55);border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.16)}
-  .chip.x{background:none;border:0;padding:9px 2px;color:var(--accent)}
+  .chip.x{background:none;border:0;padding:9px 2px;color:var(--accent-text)}
   .case-body{background:var(--navy);padding:44px 44px 40px;display:flex;flex-direction:column;justify-content:center}
-  .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);font-weight:600}
   .case-body h3{font-size:clamp(28px,3vw,38px);font-weight:800;margin:14px 0 16px}
   .case-body p{color:var(--muted);margin-bottom:26px}
   .case-points{list-style:none;display:grid;gap:10px;margin-bottom:30px}
   .case-points li{display:flex;gap:10px;font-size:15px}
-  .case-points li::before{content:"→";color:var(--accent)}
-  .link-arrow{font-weight:600;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--accent);padding-bottom:3px;width:max-content}
+  .case-points li::before{content:"→";color:var(--accent-text)}
+  .link-arrow{font-weight:600;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--accent-text);padding-bottom:3px;width:max-content}
 
   .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
   .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,38,.05) 30%,rgba(11,22,38,.85) 100%)}
@@ -131,9 +144,16 @@
   .bts-photo{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
   .bts-photo span{position:absolute;left:16px;bottom:14px;font-size:14px;font-weight:600;z-index:1}
   .mini-visual .cover{object-position:center 30%}
+  .reel,.bts-photo,.case-visual,.mini-visual{color:var(--on-img)}
+  .case-visual .chip.x{color:#D4FF3F}
+  .nav-tools{display:flex;align-items:center;gap:10px}
+  .tgl{height:40px;min-width:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--white);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .2s}
+  .tgl:hover{border-color:var(--accent-text)}
+  .lang span{opacity:.45}
+  .lang span.on{opacity:1;color:var(--accent-text)}
   .mini-cases{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:64px}
   .mini{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--navy);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
-  .mini:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .mini:hover{transform:translateY(-6px);border-color:var(--accent-text)}
   .mini-visual{height:260px;position:relative;display:flex;align-items:end;padding:22px;overflow:hidden}
   .mini-visual.bff{background:linear-gradient(135deg,#5C2A4E,#2B1838 60%,#1C2F4D)}
   .mini-visual.mining{background:linear-gradient(135deg,#5A4A1E,#2E2614 55%,#1C2F4D)}
@@ -166,7 +186,7 @@
   .culture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .quote{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--navy-2)}
   .quote .q{font-family:"Bricolage Grotesque";font-size:26px;font-weight:700;line-height:1.2;margin-bottom:14px}
-  .quote .q span{color:var(--accent)}
+  .quote .q span{color:var(--accent-text)}
   .quote p{color:var(--muted);font-size:15px}
   .placeholder-photo{grid-column:span 3;border:1.5px dashed var(--line);border-radius:var(--radius);padding:56px 24px;text-align:center;color:var(--muted);font-size:15px}
 
@@ -181,10 +201,10 @@
   .contact-item:hover{transform:translateX(6px)}
   .contact-item small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
   .contact-item b{font-weight:600}
-  .contact-item .arr{color:var(--accent);font-size:20px}
+  .contact-item .arr{color:var(--accent-text);font-size:20px}
 
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
-  .socials a:hover{color:var(--accent)}
+  .socials a:hover{color:var(--accent-text)}
   .foot-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 
   /* reveal */
@@ -216,6 +236,13 @@
     .reel{aspect-ratio:auto;min-height:260px}
   }
 </style>
+<script>
+  (function(){
+    var q = new URLSearchParams(location.search);
+    var t = q.get('theme') || localStorage.getItem('rumaji-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  })();
+</script>
 </head>
 <body>
 
@@ -223,14 +250,18 @@
   <div class="wrap nav-in">
     <a href="#top" class="logo"><span class="logo-mark">R</span>RUMAJI</a>
     <div class="nav-links" id="navLinks">
-      <a href="#tentang">Tentang</a>
-      <a href="#layanan">Layanan</a>
-      <a href="#proses">Proses</a>
-      <a href="#karya">Karya</a>
-      <a href="#kontak">Kontak</a>
+      <a href="#tentang" data-i18n="nav.about">Tentang</a>
+      <a href="#layanan" data-i18n="nav.services">Layanan</a>
+      <a href="#proses" data-i18n="nav.process">Proses</a>
+      <a href="#karya" data-i18n="nav.work">Karya</a>
+      <a href="#kontak" data-i18n="nav.contact">Kontak</a>
     </div>
-    <a href="https://wa.me/6281295279904?text=Halo%20Rumaji!%20Saya%20mau%20kirim%20brief%20untuk%20proyek.%0A%0ANama%20brand%3A%20%0AKebutuhan%3A%20" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Kirim Brief</a>
-    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+    <div class="nav-tools">
+      <button class="tgl lang" id="langBtn" aria-label="Ganti bahasa / Switch language"><span data-l="id">ID</span> / <span data-l="en">EN</span></button>
+      <button class="tgl" id="themeBtn" aria-label="Mode terang / gelap">☀</button>
+      <a href="https://wa.me/6281295279904" data-wa target="_blank" rel="noopener" class="btn btn-primary nav-cta" data-i18n="cta.brief">Kirim Brief</a>
+      <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+    </div>
   </div>
 </nav>
 
@@ -238,16 +269,16 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="eyebrow">Creative Agency · Jakarta</span>
-    <h1>Kamu kirim <span class="strike">brief</span>,<br>kami bikin <span class="hl">cerita.</span></h1>
-    <p class="hero-sub"><strong>Rumaji — Ruang Imaji.</strong> Tim kreatif muda yang mengubah brief jadi konten yang ditonton, dibagikan, dan diingat.</p>
+    <h1 data-i18n="hero.h1">Kamu kirim <span class="strike">brief</span>,<br>kami bikin <span class="hl">cerita.</span></h1>
+    <p class="hero-sub" data-i18n="hero.sub"><strong>Rumaji — Ruang Imaji.</strong> Tim kreatif muda yang mengubah brief jadi konten yang ditonton, dibagikan, dan diingat.</p>
     <div class="hero-actions">
-      <a href="https://wa.me/6281295279904?text=Halo%20Rumaji!%20Saya%20mau%20kirim%20brief%20untuk%20proyek.%0A%0ANama%20brand%3A%20%0AKebutuhan%3A%20" target="_blank" rel="noopener" class="btn btn-primary">Mulai Proyek →</a>
-      <a href="#karya" class="btn btn-ghost">Lihat Karya</a>
+      <a href="https://wa.me/6281295279904" data-wa target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero.start">Mulai Proyek →</a>
+      <a href="#karya" class="btn btn-ghost" data-i18n="hero.see">Lihat Karya</a>
     </div>
     <div class="hero-meta">
-      <div><b>Ideas.</b>konsep yang relevan</div>
-      <div><b>Execution.</b>produksi yang rapi</div>
-      <div><b>Impact.</b>hasil yang terasa</div>
+      <div data-i18n="hero.m1"><b>Ideas.</b>konsep yang relevan</div>
+      <div data-i18n="hero.m2"><b>Execution.</b>produksi yang rapi</div>
+      <div data-i18n="hero.m3"><b>Impact.</b>hasil yang terasa</div>
     </div>
   </div>
 </header>
@@ -263,17 +294,17 @@
 <section class="about" id="tentang">
   <div class="wrap about-grid">
     <div class="reveal">
-      <span class="eyebrow">Tentang Kami</span>
-      <h2>Ruang tempat imajinasi <em>jadi kerjaan beneran.</em></h2>
+      <span class="eyebrow" data-i18n="about.eb">Tentang Kami</span>
+      <h2 data-i18n="about.h2">Ruang tempat imajinasi <em>jadi kerjaan beneran.</em></h2>
       <div class="name-card">
         <div class="big">RU<span>·</span>MAJI</div>
-        <div><b>Ruang Imaji</b><small>Nama kami, sekaligus cara kami bekerja.</small></div>
+        <div data-i18n="about.name"><b>Ruang Imaji</b><small>Nama kami, sekaligus cara kami bekerja.</small></div>
       </div>
     </div>
     <div class="about-text reveal">
-      <p><strong>Rumaji adalah creative agency yang berbasis di South Quarter, Jakarta.</strong> Kami percaya brand yang kuat tidak cuma tampil — tapi bercerita.</p>
-      <p>Kami tim muda yang hidup di dunia yang sama dengan audiens kamu: scroll Reels tiap hari, paham bahasa internet, dan tahu kenapa satu konten bisa lewat begitu saja sementara yang lain dibagikan ribuan kali.</p>
-      <p>Dari ide mentah sampai konten siap tayang, kami pegang prosesnya — supaya kamu fokus ke bisnis, kami fokus bikin brand kamu diingat.</p>
+      <p data-i18n="about.p1"><strong>Rumaji adalah creative agency yang berbasis di South Quarter, Jakarta.</strong> Kami percaya brand yang kuat tidak cuma tampil — tapi bercerita.</p>
+      <p data-i18n="about.p2">Kami tim muda yang hidup di dunia yang sama dengan audiens kamu: scroll Reels tiap hari, paham bahasa internet, dan tahu kenapa satu konten bisa lewat begitu saja sementara yang lain dibagikan ribuan kali.</p>
+      <p data-i18n="about.p3">Dari ide mentah sampai konten siap tayang, kami pegang prosesnya — supaya kamu fokus ke bisnis, kami fokus bikin brand kamu diingat.</p>
     </div>
   </div>
 </section>
@@ -282,33 +313,33 @@
 <section class="services" id="layanan">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">Layanan</span><h2>Yang bisa kami kerjakan buat brand kamu.</h2></div>
-      <p>Satu tim untuk ide, produksi, sampai distribusi konten.</p>
+      <div><span class="eyebrow" data-i18n="svc.eb">Layanan</span><h2 data-i18n="svc.h2">Yang bisa kami kerjakan buat brand kamu.</h2></div>
+      <p data-i18n="svc.sub">Satu tim untuk ide, produksi, sampai distribusi konten.</p>
     </div>
     <div class="svc-grid">
       <article class="svc reveal">
         <span class="svc-num">01</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></div>
         <h3>Creative Concept</h3>
-        <p>Big idea, campaign concept, dan storyline yang nyambung dengan audiens dan tujuan brand.</p>
+        <p data-i18n="svc.p1">Big idea, campaign concept, dan storyline yang nyambung dengan audiens dan tujuan brand.</p>
       </article>
       <article class="svc reveal">
         <span class="svc-num">02</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
         <h3>Video &amp; Social Content</h3>
-        <p>Reels dan TikTok yang relatable — dari naskah, syuting, editing, sampai konten rutin untuk engagement.</p>
+        <p data-i18n="svc.p2">Reels dan TikTok yang relatable — dari naskah, syuting, editing, sampai konten rutin untuk engagement.</p>
       </article>
       <article class="svc reveal">
         <span class="svc-num">03</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Event &amp; Booth Production</h3>
-        <p>Desain dan produksi custom booth, plus aktivasi brand di pameran dan festival — lengkap dengan kontennya.</p>
+        <p data-i18n="svc.p3">Desain dan produksi custom booth, plus aktivasi brand di pameran dan festival — lengkap dengan kontennya.</p>
       </article>
       <article class="svc reveal">
         <span class="svc-num">04</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M11 11l2 2"/></svg></div>
         <h3>Brand × Talent Collab</h3>
-        <p>Menghubungkan brand dengan talent dan musisi lewat konten kolaborasi yang terasa natural.</p>
+        <p data-i18n="svc.p4">Menghubungkan brand dengan talent dan musisi lewat konten kolaborasi yang terasa natural.</p>
       </article>
     </div>
   </div>
@@ -318,24 +349,24 @@
 <section id="proses">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">Cara Kami Bekerja</span><h2>Tiga kata yang kami pegang.</h2></div>
-      <p>Sederhana di atas kertas, serius di eksekusi.</p>
+      <div><span class="eyebrow" data-i18n="proc.eb">Cara Kami Bekerja</span><h2 data-i18n="proc.h2">Tiga kata yang kami pegang.</h2></div>
+      <p data-i18n="proc.sub">Sederhana di atas kertas, serius di eksekusi.</p>
     </div>
     <div class="steps">
       <div class="step reveal">
-        <span class="step-label">Langkah 01</span>
+        <span class="step-label" data-i18n="proc.l1">Langkah 01</span>
         <div class="step-word">Ideas.</div>
-        <p>Kami bedah brief, kenali audiens, lalu racik ide yang relevan dan punya cerita.</p>
+        <p data-i18n="proc.p1">Kami bedah brief, kenali audiens, lalu racik ide yang relevan dan punya cerita.</p>
       </div>
       <div class="step reveal">
-        <span class="step-label">Langkah 02</span>
+        <span class="step-label" data-i18n="proc.l2">Langkah 02</span>
         <div class="step-word">Execution.</div>
-        <p>Naskah, talent, syuting, editing — dikerjakan rapi, tepat waktu, sesuai budget.</p>
+        <p data-i18n="proc.p2">Naskah, talent, syuting, editing — dikerjakan rapi, tepat waktu, sesuai budget.</p>
       </div>
       <div class="step reveal">
-        <span class="step-label">Langkah 03</span>
+        <span class="step-label" data-i18n="proc.l3">Langkah 03</span>
         <div class="step-word">Impact.</div>
-        <p>Konten tayang, performa dipantau, dan insight-nya kami bawa ke konten berikutnya.</p>
+        <p data-i18n="proc.p3">Konten tayang, performa dipantau, dan insight-nya kami bawa ke konten berikutnya.</p>
       </div>
     </div>
   </div>
@@ -345,8 +376,8 @@
 <section class="work" id="karya">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">Karya</span><h2>Brief masuk, cerita keluar.</h2></div>
-      <p>Beberapa proyek dan seri konten yang sudah kami garap.</p>
+      <div><span class="eyebrow" data-i18n="work.eb">Karya</span><h2 data-i18n="work.h2">Brief masuk, cerita keluar.</h2></div>
+      <p data-i18n="work.sub">Beberapa proyek dan seri konten yang sudah kami garap.</p>
     </div>
 
     <article class="case reveal">
@@ -361,14 +392,14 @@
       </div>
       <div class="case-body">
         <span class="tag">Brand × Talent Collaboration</span>
-        <h3>Sinergi antara rasa dan performa.</h3>
-        <p>Konten kolaborasi yang menempatkan Foxbud Coffee sebagai teman setia musisi Hazayn di setiap momen menuju panggung — bersama Kejima Music Production.</p>
+        <h3 data-i18n="case.h3">Sinergi antara rasa dan performa.</h3>
+        <p data-i18n="case.p">Konten kolaborasi yang menempatkan Foxbud Coffee sebagai teman setia musisi Hazayn di setiap momen menuju panggung — bersama Kejima Music Production.</p>
         <ul class="case-points">
-          <li>Konsep cerita behind-the-stage</li>
-          <li>Produksi video short-form</li>
-          <li>Distribusi lintas akun brand &amp; talent</li>
+          <li data-i18n="case.l1">Konsep cerita behind-the-stage</li>
+          <li data-i18n="case.l2">Produksi video short-form</li>
+          <li data-i18n="case.l3">Distribusi lintas akun brand &amp; talent</li>
         </ul>
-        <a class="link-arrow" href="https://www.instagram.com/rumaji.project/reel/DXJWb_ikdoX/" target="_blank" rel="noopener">Tonton di Instagram ↗</a>
+        <a class="link-arrow" href="https://www.instagram.com/rumaji.project/reel/DXJWb_ikdoX/" target="_blank" rel="noopener" data-i18n="case.ig">Tonton di Instagram ↗</a>
       </div>
     </article>
 
@@ -377,50 +408,50 @@
         <div class="mini-visual bff"><img class="cover" src="img/bff.avif" alt="Tim Rumaji di booth Beauty Fashion Festival 2025" loading="lazy"><div class="shade"></div><span class="big-word">BFF</span><span class="chip">Beauty Fashion Festival 2025</span></div>
         <div class="mini-body">
           <span class="tag">Event &amp; Booth Production</span>
-          <h3>Custom booth untuk brand beauty.</h3>
-          <p>Merancang dan memproduksi booth klien di Beauty Fashion Festival 2025 — dari konsep visual sampai berdiri di lokasi, sekaligus konten liputannya.</p>
-          <span class="link-arrow">Tonton di TikTok ↗</span>
+          <h3 data-i18n="mini1.h3">Custom booth untuk brand beauty.</h3>
+          <p data-i18n="mini1.p">Merancang dan memproduksi booth klien di Beauty Fashion Festival 2025 — dari konsep visual sampai berdiri di lokasi, sekaligus konten liputannya.</p>
+          <span class="link-arrow" data-i18n="tt.watch">Tonton di TikTok ↗</span>
         </div>
       </a>
       <a class="mini reveal" href="https://www.tiktok.com/@rumajiproject/video/7559088634041896248" target="_blank" rel="noopener">
         <div class="mini-visual mining"><img class="cover" src="img/mining.avif" alt="Konten Rumaji di Mining Expo 2025" loading="lazy"><div class="shade"></div><span class="big-word">EXPO</span><span class="chip">Mining Expo 2025</span></div>
         <div class="mini-body">
           <span class="tag">Booth Activity &amp; Content</span>
-          <h3>Pameran industri, dibikin seru.</h3>
-          <p>Aktivasi booth dan konten on-site di Mining Expo 2025 — termasuk Q&amp;A spontan yang jadi salah satu video paling banyak ditonton di akun kami.</p>
-          <span class="link-arrow">Tonton di TikTok ↗</span>
+          <h3 data-i18n="mini2.h3">Pameran industri, dibikin seru.</h3>
+          <p data-i18n="mini2.p">Aktivasi booth dan konten on-site di Mining Expo 2025 — termasuk Q&amp;A spontan yang jadi salah satu video paling banyak ditonton di akun kami.</p>
+          <span class="link-arrow" data-i18n="tt.watch">Tonton di TikTok ↗</span>
         </div>
       </a>
     </div>
 
     <div class="series-head reveal">
-      <h3>Seri “Office Life” Rumaji</h3>
-      <p>Sketsa komedi dunia kerja agensi yang kami produksi sendiri — bukti kami paham apa yang bikin audiens Gen Z berhenti scroll.</p>
+      <h3 data-i18n="series.h3">Seri “Office Life” Rumaji</h3>
+      <p data-i18n="series.p">Sketsa komedi dunia kerja agensi yang kami produksi sendiri — bukti kami paham apa yang bikin audiens Gen Z berhenti scroll.</p>
     </div>
     <div class="reels">
       <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7689431761369058561" target="_blank" rel="noopener">
         <img class="cover" src="img/mangkir.avif" alt="Tutorial mangkir dipanggil bos" loading="lazy"><div class="shade"></div>
-        <div class="reel-top"><span>TikTok</span><span>2,4 rb views</span></div>
+        <div class="reel-top"><span>TikTok</span><span data-i18n="r1.v">2,4 rb views</span></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Tutorial mangkir dipanggil bos</h4><small>Video kami yang paling banyak ditonton.</small></div>
+        <div data-i18n="r1.t"><h4>Tutorial mangkir dipanggil bos</h4><small>Video kami yang paling banyak ditonton.</small></div>
       </a>
       <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7544375951602289976" target="_blank" rel="noopener">
         <img class="cover" src="img/makan-siang.avif" alt="Makan siang tanggal tua" loading="lazy"><div class="shade"></div>
-        <div class="reel-top"><span>TikTok</span><span>1,4 rb views</span></div>
+        <div class="reel-top"><span>TikTok</span><span data-i18n="r2.v">1,4 rb views</span></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Makan siang tanggal tua</h4><small>Relate banget buat semua karyawan.</small></div>
+        <div data-i18n="r2.t"><h4>Makan siang tanggal tua</h4><small>Relate banget buat semua karyawan.</small></div>
       </a>
       <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7662642869198490887" target="_blank" rel="noopener">
         <img class="cover" src="img/starterpack.avif" alt="Starterpack milenial" loading="lazy"><div class="shade"></div>
         <div class="reel-top"><span>TikTok</span><span>850+ views</span></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Starterpack milenial nggak diajak</h4><small>Gen Z vs milenial di kantor.</small></div>
+        <div data-i18n="r3.t"><h4>Starterpack milenial nggak diajak</h4><small>Gen Z vs milenial di kantor.</small></div>
       </a>
       <a class="reel reveal" href="https://www.instagram.com/rumaji.project/reel/De_C9eOR6_J/" target="_blank" rel="noopener">
         <img class="cover" src="img/sakit-client.avif" alt="Lagi sakit tapi harus handle client" loading="lazy"><div class="shade"></div>
         <div class="reel-top"><span>Reels</span><span>#clienthandling</span></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div><h4>Lagi sakit, tapi harus handle client</h4><small>Profesional sampai titik darah penghabisan.</small></div>
+        <div data-i18n="r4.t"><h4>Lagi sakit, tapi harus handle client</h4><small>Profesional sampai titik darah penghabisan.</small></div>
       </a>
     </div>
   </div>
@@ -430,17 +461,17 @@
 <section id="budaya">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="eyebrow">Behind The Scenes</span><h2>Serius soal kerjaan. Santai soal suasana.</h2></div>
-      <p>Konten yang jujur lahir dari tim yang nyaman jadi diri sendiri.</p>
+      <div><span class="eyebrow">Behind The Scenes</span><h2 data-i18n="bts.h2">Serius soal kerjaan. Santai soal suasana.</h2></div>
+      <p data-i18n="bts.sub">Konten yang jujur lahir dari tim yang nyaman jadi diri sendiri.</p>
     </div>
     <div class="culture-grid">
-      <div class="quote reveal"><div class="q">“Ok wait ya.” <span>“Siap, noted.”</span></div><p>Bahasa sehari-hari kami. Dan ya, kami beneran ngerjain setelahnya.</p></div>
-      <div class="quote reveal"><div class="q">Kerja dulu, <span>ngopi</span> kemudian.</div><p>Atau sebaliknya. Yang penting deadline aman.</p></div>
-      <div class="quote reveal"><div class="q">Dekat dengan <span>audiens</span>, karena kami audiensnya.</div><p>Tim Gen Z yang bikin konten untuk Gen Z — dan semua generasi lainnya.</p></div>
+      <div class="quote reveal"><div class="q">“Ok wait ya.” <span>“Siap, noted.”</span></div><p data-i18n="q1.p">Bahasa sehari-hari kami. Dan ya, kami beneran ngerjain setelahnya.</p></div>
+      <div class="quote reveal"><div class="q" data-i18n="q2.q">Kerja dulu, <span>ngopi</span> kemudian.</div><p data-i18n="q2.p">Atau sebaliknya. Yang penting deadline aman.</p></div>
+      <div class="quote reveal"><div class="q" data-i18n="q3.q">Dekat dengan <span>audiens</span>, karena kami audiensnya.</div><p data-i18n="q3.p">Tim Gen Z yang bikin konten untuk Gen Z — dan semua generasi lainnya.</p></div>
       <div class="bts-strip">
-        <div class="bts-photo reveal"><img class="cover" src="img/daily-problem.jpg" alt="Tim Rumaji di kantor" loading="lazy"><div class="shade"></div><span>Daily problem, dihadapi bareng.</span></div>
-        <div class="bts-photo reveal"><img class="cover" src="img/mangkir.avif" alt="Suasana kerja tim Rumaji" loading="lazy"><div class="shade"></div><span>Ruang kerja, ruang imaji.</span></div>
-        <div class="bts-photo reveal"><img class="cover" src="img/hazayn-2.jpg" alt="Liputan panggung Hazayn" loading="lazy"><div class="shade"></div><span>Dari kantor sampai panggung.</span></div>
+        <div class="bts-photo reveal"><img class="cover" src="img/daily-problem.jpg" alt="Tim Rumaji di kantor" loading="lazy"><div class="shade"></div><span data-i18n="bts.c1">Daily problem, dihadapi bareng.</span></div>
+        <div class="bts-photo reveal"><img class="cover" src="img/mangkir.avif" alt="Suasana kerja tim Rumaji" loading="lazy"><div class="shade"></div><span data-i18n="bts.c2">Ruang kerja, ruang imaji.</span></div>
+        <div class="bts-photo reveal"><img class="cover" src="img/hazayn-2.jpg" alt="Liputan panggung Hazayn" loading="lazy"><div class="shade"></div><span data-i18n="bts.c3">Dari kantor sampai panggung.</span></div>
       </div>
     </div>
   </div>
@@ -451,17 +482,17 @@
   <div class="wrap">
     <div class="cta-box reveal">
       <div>
-        <h2>Punya brief? Yuk ngobrol.</h2>
-        <p>Ceritakan brand dan tujuanmu. Kami balas dengan ide — bukan cuma “nanti kita kabari lagi ya”.</p>
+        <h2 data-i18n="ct.h2">Punya brief? Yuk ngobrol.</h2>
+        <p data-i18n="ct.p">Ceritakan brand dan tujuanmu. Kami balas dengan ide — bukan cuma “nanti kita kabari lagi ya”.</p>
       </div>
       <div class="contact-list">
         
-        <a class="contact-item" href="https://wa.me/6281295279904?text=Halo%20Rumaji!%20Saya%20mau%20kirim%20brief%20untuk%20proyek.%0A%0ANama%20brand%3A%20%0AKebutuhan%3A%20" target="_blank" rel="noopener"><div><small>WhatsApp</small><b>+62 812-9527-9904</b></div><span class="arr">↗</span></a>
+        <a class="contact-item" href="https://wa.me/6281295279904" data-wa target="_blank" rel="noopener"><div><small>WhatsApp</small><b>+62 812-9527-9904</b></div><span class="arr">↗</span></a>
         
-        <a class="contact-item" href="mailto:rumaji.project@gmail.com?subject=Brief%20Proyek%20untuk%20Rumaji"><div><small>Email</small><b>rumaji.project@gmail.com</b></div><span class="arr">↗</span></a>
+        <a class="contact-item" href="mailto:rumaji.project@gmail.com" data-mail><div><small>Email</small><b>rumaji.project@gmail.com</b></div><span class="arr">↗</span></a>
         <a class="contact-item" href="https://www.instagram.com/rumaji.project/" target="_blank" rel="noopener"><div><small>Instagram</small><b>@rumaji.project</b></div><span class="arr">↗</span></a>
         <a class="contact-item" href="https://www.tiktok.com/@rumajiproject" target="_blank" rel="noopener"><div><small>TikTok</small><b>@rumajiproject</b></div><span class="arr">↗</span></a>
-        <a class="contact-item" href="https://maps.app.goo.gl/reh6WMRDSqi8Ao9x8" target="_blank" rel="noopener"><div><small>Lokasi</small><b>South Quarter, Jakarta</b></div><span class="arr">↗</span></a>
+        <a class="contact-item" href="https://maps.app.goo.gl/reh6WMRDSqi8Ao9x8" target="_blank" rel="noopener"><div><small data-i18n="ct.loc">Lokasi</small><b>South Quarter, Jakarta</b></div><span class="arr">↗</span></a>
       </div>
     </div>
   </div>
@@ -486,6 +517,124 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold:.12});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- Bahasa (ID / EN) ----------
+  const EN = {
+    "nav.about": "About",
+    "nav.services": "Services",
+    "nav.process": "Process",
+    "nav.work": "Work",
+    "nav.contact": "Contact",
+    "cta.brief": "Drop a Brief",
+    "hero.h1": "You send the <span class=\"strike\">brief</span>,<br>we cook the <span class=\"hl\">story.</span>",
+    "hero.sub": "<strong>Rumaji — Ruang Imaji.</strong> A young creative crew turning briefs into content people actually watch, share, and remember.",
+    "hero.start": "Start a Project →",
+    "hero.see": "See the Work",
+    "hero.m1": "<b>Ideas.</b>concepts that hit different",
+    "hero.m2": "<b>Execution.</b>clean, zero chaos",
+    "hero.m3": "<b>Impact.</b>results that actually show up",
+    "about.eb": "About Us",
+    "about.h2": "Where imagination <em>becomes the real deal.</em>",
+    "about.name": "<b>Ruang Imaji</b><small>Literally “imagination space” — our name and our whole vibe.</small>",
+    "about.p1": "<strong>Rumaji is a creative agency based in South Quarter, Jakarta.</strong> We believe strong brands don't just show up — they tell a story.",
+    "about.p2": "We're a young team living on the same feed as your audience: scrolling Reels 24/7, fluent in internet speak, and we know exactly why one post gets skipped while another gets shared a thousand times.",
+    "about.p3": "From half-baked idea to ready-to-post content, we handle the whole thing — you focus on the biz, we make your brand live rent-free in people's heads.",
+    "svc.eb": "Services",
+    "svc.h2": "What we can do for your brand.",
+    "svc.sub": "One crew for ideas, production, all the way to distribution.",
+    "svc.p1": "Big ideas, campaign concepts, and storylines that actually vibe with your audience and brand goals.",
+    "svc.p2": "Relatable Reels and TikToks — script, shoot, edit, plus consistent content that keeps the engagement going.",
+    "svc.p3": "Custom booth design and build, plus brand activations at expos and festivals — content included, obviously.",
+    "svc.p4": "Connecting brands with talents and musicians through collabs that feel natural, not forced.",
+    "proc.eb": "How We Work",
+    "proc.h2": "Three words we live by.",
+    "proc.sub": "Simple on paper, dead serious in execution.",
+    "proc.l1": "Step 01",
+    "proc.l2": "Step 02",
+    "proc.l3": "Step 03",
+    "proc.p1": "We break down the brief, get to know your audience, then cook up ideas that are relevant and actually have a story.",
+    "proc.p2": "Script, talent, shoot, edit — done clean, on time, and on budget.",
+    "proc.p3": "Content goes live, we watch the numbers, and the insights go straight into the next drop.",
+    "work.eb": "Our Work",
+    "work.h2": "Brief in, story out.",
+    "work.sub": "A few projects and content series we've cooked up.",
+    "case.h3": "Where taste meets performance.",
+    "case.p": "A collab series positioning Foxbud Coffee as Hazayn's ride-or-die on every road to the stage — together with Kejima Music Production.",
+    "case.l1": "Behind-the-stage story concept",
+    "case.l2": "Short-form video production",
+    "case.l3": "Cross-posted on brand &amp; talent accounts",
+    "case.ig": "Watch on Instagram ↗",
+    "mini1.h3": "A custom booth for a beauty brand.",
+    "mini1.p": "Designed and built a client's booth at Beauty Fashion Festival 2025 — from visual concept to standing on the floor, plus the recap content.",
+    "tt.watch": "Watch on TikTok ↗",
+    "mini2.h3": "Industry expo, but make it fun.",
+    "mini2.p": "Booth activation and on-site content at Mining Expo 2025 — including a spontaneous Q&amp;A that became one of our most-watched videos.",
+    "series.h3": "Rumaji's “Office Life” Series",
+    "series.p": "Agency-life comedy sketches we produce in-house — proof we know exactly what makes Gen Z stop scrolling.",
+    "r1.v": "2.4K views",
+    "r1.t": "<h4>How to dodge your boss: a tutorial</h4><small>Our most-watched video, no cap.</small>",
+    "r2.v": "1.4K views",
+    "r2.t": "<h4>Lunch when you're broke before payday</h4><small>Too relatable for every 9-to-5er.</small>",
+    "r3.t": "<h4>Office starter pack: millennials not invited</h4><small>Gen Z vs millennials at the office.</small>",
+    "r4.t": "<h4>Sick, but the client won't wait</h4><small>Professional even with a fever. Pain.</small>",
+    "bts.h2": "Serious about the work. Chill about the vibe.",
+    "bts.sub": "Honest content comes from a team that's comfy being themselves.",
+    "q1.p": "Our daily vocab. And yes, we actually get it done right after.",
+    "q2.q": "Work first, <span>coffee</span> later.",
+    "q2.p": "Or the other way around. As long as the deadline survives.",
+    "q3.q": "Close to the <span>audience</span>, because we ARE the audience.",
+    "q3.p": "A Gen Z crew making content for Gen Z — and every other gen too.",
+    "bts.c1": "Daily problems, tackled together.",
+    "bts.c2": "Workspace, imagination space.",
+    "bts.c3": "From the office to the stage.",
+    "ct.h2": "Got a brief? Let's talk.",
+    "ct.p": "Tell us about your brand and goals. We reply with ideas — not just “we'll get back to you.”",
+    "ct.loc": "Location"
+  };
+  const ID = {};
+  const i18nEls = [...document.querySelectorAll('[data-i18n]')];
+  i18nEls.forEach(el => { if (!(el.dataset.i18n in ID)) ID[el.dataset.i18n] = el.innerHTML; });
+
+  const WA_NUMBER = '6281295279904';
+  const BRIEF = {
+    id: 'Halo Rumaji! Saya ingin mengirimkan brief untuk kebutuhan proyek.\n\nNama Brand:\nKebutuhan:\nDeadline:\nReferensi (jika ada):',
+    en: "Hi Rumaji! I'd like to send a brief for a project.\n\nBrand Name:\nNeeds:\nDeadline:\nReference (if any):"
+  };
+  const MAIL_SUBJECT = { id: 'Brief Proyek untuk Rumaji', en: 'Project Brief for Rumaji' };
+  const META = {
+    id: 'Rumaji (Ruang Imaji) adalah creative agency di Jakarta. Ideas. Execution. Impact. Turning briefs into stories.',
+    en: 'Rumaji (Ruang Imaji) is a Jakarta-based creative agency. Ideas. Execution. Impact. Turning briefs into stories.'
+  };
+
+  function setLang(lang) {
+    const dict = lang === 'en' ? EN : ID;
+    i18nEls.forEach(el => { const v = dict[el.dataset.i18n]; if (v !== undefined) el.innerHTML = v; });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-wa]').forEach(a => a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(BRIEF[lang]));
+    document.querySelectorAll('[data-mail]').forEach(a => a.href = 'mailto:rumaji.project@gmail.com?subject=' + encodeURIComponent(MAIL_SUBJECT[lang]) + '&body=' + encodeURIComponent(BRIEF[lang]));
+    document.querySelector('meta[name=description]').content = META[lang];
+    document.querySelectorAll('#langBtn span').forEach(sp => sp.classList.toggle('on', sp.dataset.l === lang));
+    localStorage.setItem('rumaji-lang', lang);
+  }
+  const qs = new URLSearchParams(location.search);
+  let lang = qs.get('lang') || localStorage.getItem('rumaji-lang') || 'id';
+  if (lang !== 'en') lang = 'id';
+  setLang(lang);
+  document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'id' : 'en'; setLang(lang); };
+
+  // ---------- Mode terang / gelap ----------
+  const themeBtn = document.getElementById('themeBtn');
+  function paintThemeBtn() {
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    themeBtn.textContent = light ? '☾' : '☀';
+  }
+  paintThemeBtn();
+  themeBtn.onclick = () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('rumaji-theme', next);
+    paintThemeBtn();
+  };
 </script>
 </body>
 </html>
