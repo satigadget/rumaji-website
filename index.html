@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rumaji — Ruang Imaji | Creative Agency Jakarta</title>
 <meta name="description" content="Rumaji (Ruang Imaji) adalah creative agency di Jakarta. Ideas. Execution. Impact. Turning briefs into stories.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo-icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -59,7 +61,8 @@
   nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(12px);border-color:var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
   .logo{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;letter-spacing:.14em}
-  .logo-mark{width:38px;height:38px;border:2.5px solid var(--white);border-radius:6px;display:grid;place-items:center;font-size:22px;letter-spacing:0;font-weight:800}
+  .logo-mark{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+  .logo-full{display:block;width:100%;max-width:520px;margin-top:28px;border-radius:var(--radius);border:1px solid var(--line)}
   .nav-links{display:flex;gap:34px;font-size:15px;color:var(--muted)}
   .nav-links a:hover{color:var(--white)}
   .nav-cta{padding:11px 20px;font-size:14px}
@@ -250,7 +253,7 @@
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="logo"><span class="logo-mark">R</span>RUMAJI</a>
+    <a href="#top" class="logo"><img class="logo-mark" src="img/logo-icon.jpg" alt="Logo Rumaji" width="40" height="40">RUMAJI</a>
     <div class="nav-links" id="navLinks">
       <a href="#tentang" data-i18n="nav.about">Tentang</a>
       <a href="#layanan" data-i18n="nav.services">Layanan</a>
@@ -298,6 +301,7 @@
     <div class="reveal">
       <span class="eyebrow" data-i18n="about.eb">Tentang Kami</span>
       <h2 data-i18n="about.h2">Ruang tempat imajinasi <em>jadi kerjaan beneran.</em></h2>
+      <img class="logo-full" src="img/logo-full.jpg" alt="Logo Rumaji" loading="lazy">
       <div class="name-card">
         <div class="big">RU<span>·</span>MAJI</div>
         <div data-i18n="about.name"><b>Ruang Imaji</b><small>Nama kami, sekaligus cara kami bekerja.</small></div>
@@ -502,7 +506,7 @@
 
 <footer>
   <div class="wrap foot-in">
-    <a href="#top" class="logo"><span class="logo-mark">R</span>RUMAJI</a>
+    <a href="#top" class="logo"><img class="logo-mark" src="img/logo-icon.jpg" alt="Logo Rumaji" width="40" height="40">RUMAJI</a>
     <span class="socials"><a href="https://www.instagram.com/rumaji.project/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@rumajiproject" target="_blank" rel="noopener">TikTok</a></span>
     <span>© <span id="yr"></span> Rumaji — Ruang Imaji</span>
   </div>
