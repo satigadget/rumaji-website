@@ -177,7 +177,9 @@
   .reel-top{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7)}
   .play{width:52px;height:52px;border-radius:50%;background:rgba(11,22,38,.45);backdrop-filter:blur(6px);display:grid;place-items:center;align-self:center;transition:background .2s}
   .reel:hover .play{background:var(--accent)}
-  .play svg{width:16px;height:16px;fill:var(--white);margin-left:3px}
+  .play svg{width:16px;height:16px;fill:var(--on-img);margin-left:3px}
+  .play svg.gallery{fill:none;stroke:var(--on-img);stroke-width:2;width:20px;height:20px}
+  .reel:hover .play svg.gallery{fill:none;stroke:var(--accent-ink)}
   .reel:hover .play svg{fill:var(--accent-ink)}
   .reel h4{font-family:"Bricolage Grotesque";font-size:21px;font-weight:700;line-height:1.15}
   .reel small{display:block;color:rgba(255,255,255,.6);font-size:13px;margin-top:6px}
@@ -435,11 +437,11 @@
         <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
         <div data-i18n="r1.t"><h4>Tutorial mangkir dipanggil bos</h4><small>Video kami yang paling banyak ditonton.</small></div>
       </a>
-      <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7544375951602289976" target="_blank" rel="noopener">
-        <img class="cover" src="img/makan-siang.avif" alt="Makan siang tanggal tua" loading="lazy"><div class="shade"></div>
-        <div class="reel-top"><span>TikTok</span><span data-i18n="r2.v">1,4 rb views</span></div>
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
-        <div data-i18n="r2.t"><h4>Makan siang tanggal tua</h4><small>Relate banget buat semua karyawan.</small></div>
+      <a class="reel reveal" href="https://www.instagram.com/p/DV77JYWE_1f/?img_index=5" target="_blank" rel="noopener">
+        <img class="cover" src="img/wondermis-booth.jpg" alt="Booth Wondermis saat event berjalan" loading="lazy"><div class="shade"></div>
+        <div class="reel-top"><span>Instagram</span><span>#boothproduction</span></div>
+        <div class="play"><svg class="gallery" viewBox="0 0 24 24" style="margin-left:0"><rect x="4" y="4" width="12" height="12" rx="2"/><path d="M8 20h10a2 2 0 0 0 2-2V8"/></svg></div>
+        <div data-i18n="r2.t"><h4>Booth Wondermis, siap curi perhatian</h4><small>Dari brief, desain, sampai berdiri di event.</small></div>
       </a>
       <a class="reel reveal" href="https://www.tiktok.com/@rumajiproject/video/7662642869198490887" target="_blank" rel="noopener">
         <img class="cover" src="img/starterpack.avif" alt="Starterpack milenial" loading="lazy"><div class="shade"></div>
@@ -574,8 +576,7 @@
     "series.p": "Agency-life comedy sketches we produce in-house — proof we know exactly what makes Gen Z stop scrolling.",
     "r1.v": "2.4K views",
     "r1.t": "<h4>How to dodge your boss: a tutorial</h4><small>Our most-watched video, no cap.</small>",
-    "r2.v": "1.4K views",
-    "r2.t": "<h4>Lunch when you're broke before payday</h4><small>Too relatable for every 9-to-5er.</small>",
+    "r2.t": "<h4>Wondermis booth, built to steal the spotlight</h4><small>From brief and design to standing at the event.</small>",
     "r3.t": "<h4>Office starter pack: millennials not invited</h4><small>Gen Z vs millennials at the office.</small>",
     "r4.t": "<h4>Sick, but the client won't wait</h4><small>Professional even with a fever. Pain.</small>",
     "bts.h2": "Serious about the work. Chill about the vibe.",
